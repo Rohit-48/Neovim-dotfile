@@ -1,6 +1,6 @@
 -- lua/plugins/notes.lua
 return {
-  -- Neorg (powerful notes system; stores .norg files in a workspace)
+  -- Neorg (keep if you want .norg workspace)
   {
     "nvim-neorg/neorg",
     dependencies = { "nvim-lua/plenary.nvim" },
@@ -17,11 +17,19 @@ return {
     end,
   },
 
-  -- Markdown preview
+  -- Glow preview (no npm)
   {
-    "iamcco/markdown-preview.nvim",
-    build = "cd app && npm install",
-    ft = "markdown",
+    "ellisonleao/glow.nvim",
+    ft = { "markdown" },
+    cmd = { "Glow" }, -- plugin loads when you call :Glow
+    config = function()
+      require("glow").setup({
+        width = 80,     -- floating window width
+        height = 20,    -- floating window height
+        style = "dark", -- "dark" or "light" (affects glow theme)
+        pager = false,  -- use internal floating window (true uses $PAGER)
+      })
+    end,
   },
 }
 

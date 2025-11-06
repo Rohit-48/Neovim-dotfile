@@ -1,4 +1,4 @@
--- lua/lazy/lazy.lua
+-- lua/lazy/lezy.lua
 -- returns plugin specs by importing grouped files under lua/plugins/
 return {
   -- plugin groups are imported by lazy.nvim; each plugins/*.lua returns a table or tables
